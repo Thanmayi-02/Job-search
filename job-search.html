@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobHub - Find Your Dream Job</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">💼 JobHub</div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" onclick="showView('jobs')">Jobs</a>
+                <a href="#" class="nav-link" onclick="showView('saved')">Saved Jobs</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Find Your Dream Job</h1>
+            <p>Discover thousands of job opportunities</p>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Jobs View -->
+        <div class="view active" id="jobsView">
+            <!-- Search & Filters -->
+            <div class="search-section">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search by job title or keyword..." />
+                    <button class="btn-search" onclick="applyFilters()">Search</button>
+                </div>
+                
+                <div class="filters">
+                    <select id="locationFilter" onchange="applyFilters()">
+                        <option value="">All Locations</option>
+                        <option value="Remote">Remote</option>
+                        <option value="New York">New York</option>
+                        <option value="San Francisco">San Francisco</option>
+                        <option value="London">London</option>
+                        <option value="Berlin">Berlin</option>
+                    </select>
+                    
+                    <select id="typeFilter" onchange="applyFilters()">
+                        <option value="">All Types</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Internship">Internship</option>
+                        <option value="Remote">Remote</option>
+                    </select>
+                    
+                    <select id="salaryFilter" onchange="applyFilters()">
+                        <option value="">All Salaries</option>
+                        <option value="50000">$50k+</option>
+                        <option value="80000">$80k+</option>
+                        <option value="100000">$100k+</option>
+                        <option value="150000">$150k+</option>
+                    </select>
+                    
+                    <button class="btn-clear" onclick="clearFilters()">Clear Filters</button>
+                </div>
+            </div>
+
+            <!-- Job Listings -->
+            <div class="jobs-grid" id="jobsGrid">
+                <!-- Jobs will be dynamically added here -->
+            </div>
+        </div>
+
+        <!-- Saved Jobs View -->
+        <div class="view" id="savedView">
+            <h2>Saved Jobs</h2>
+            <div class="jobs-grid" id="savedJobsGrid">
+                <!-- Saved jobs will be dynamically added here -->
+            </div>
+            <div class="empty-state" id="emptyState">
+                <p>📌 No saved jobs yet. Start saving jobs you're interested in!</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Job Details Modal -->
+    <div class="modal hidden" id="jobModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeJobModal()">✕</button>
+            <div class="job-details">
+                <div class="job-header">
+                    <h2 id="modalJobTitle"></h2>
+                    <button class="btn-save" id="saveBtn" onclick="toggleSaveJob()">
+                        <span id="saveIcon">🤍</span> Save Job
+                    </button>
+                </div>
+                <div class="job-meta">
+                    <span id="modalCompany"></span>
+                    <span id="modalLocation"></span>
+                    <span id="modalType"></span>
+                </div>
+                <div class="job-salary" id="modalSalary"></div>
+                <div class="job-section">
+                    <h3>Description</h3>
+                    <p id="modalDescription"></p>
+                </div>
+                <div class="job-section">
+                    <h3>Requirements</h3>
+                    <ul id="modalRequirements"></ul>
+                </div>
+                <div class="job-section">
+                    <h3>Responsibilities</h3>
+                    <ul id="modalResponsibilities"></ul>
+                </div>
+                <button class="btn-apply" onclick="applyForJob()">Apply Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
